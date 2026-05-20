@@ -10,7 +10,7 @@ FEATURED_SSR = {
 STANDARD_SSR_POOL = [
     {"name": "Patricia Lyst",  "rarity": "SSR"},
     {"name": "Marina Frost",   "rarity": "SSR"},
-    {"name": "Atlas Reef",     "rarity": "SSR"},
+    {"name": "Theresa",     "rarity": "SSR"},
     {"name": "Coralie Stream", "rarity": "SSR"},
     {"name": "Zephyr Gale",    "rarity": "SSR"},
 ]
