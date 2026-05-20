@@ -8,16 +8,16 @@ import save_system
 import ui
 from data import RARITY_DISPLAY
 
-PRIMOGEM_PER_PULL    = 160
-PRIMOGEM_PER_TEN     = 1600
-STARTING_PRIMOGEM    = 6400  # 40 pulls buat demo
+RUPIAH_PER_PULL = 160
+RUPIAH_PER_TEN  = 1600
+STARTING_RUPIAH = 6400  # 40 pulls buat demo
 
 # ══════════════════════════════════════════
 #  PLAYER STATE
 # ══════════════════════════════════════════
 
-player_name  = "Traveler"
-primogem     = STARTING_PRIMOGEM
+player_name  = "Player"
+rupiah     = STARTING_RUPIAH
 total_pulls  = 0
 pull_history = []
 
@@ -27,13 +27,13 @@ pull_history = []
 # ══════════════════════════════════════════
 
 def startup():
-    global player_name, primogem, total_pulls, pull_history
+    global player_name, rupiah, total_pulls, pull_history
 
     ui.clear()
     print()
     print("  ╔══════════════════════════════════════════════════════╗")
     print("  ║          ✨  GACHA INVENTORY SIMULATOR  ✨           ║")
-    print("  ║              Genshin-inspired Edition               ║")
+    print("  ║            💙 SEA CHAN LIMITED BANNER 💙             ║")
     print("  ╚══════════════════════════════════════════════════════╝")
     print()
 
@@ -44,7 +44,7 @@ def startup():
             data = save_system.load_game()
             if data:
                 player_name  = data.get("player_name",  player_name)
-                primogem     = data.get("primogem",     primogem)
+                rupiah     = data.get("Rupiah",     rupiah)
                 total_pulls  = data.get("total_pulls",  0)
                 pull_history = data.get("pull_history", [])
                 inventory.set_inventory(data.get("inventory", []))
@@ -54,10 +54,10 @@ def startup():
 
     # New game
     print()
-    name = input("  Masukkan nama Traveler kamu: ").strip()
-    player_name = name if name else "Traveler"
+    name = input("  Masukkan nama kamu: ").strip()
+    player_name = name if name else "Player"
     print(f"\n  Selamat datang, {player_name}!")
-    print(f"  Kamu memulai dengan {STARTING_PRIMOGEM} 💎 Primogem.")
+    print(f"  Kamu memulai dengan {STARTING_RUPIAH} Rupiah.")
     ui.pause()
 
 
@@ -66,21 +66,21 @@ def startup():
 # ══════════════════════════════════════════
 
 def handle_pull_one():
-    global primogem, total_pulls
+    global rupiah, total_pulls
 
     pity_state = gacha.get_pity_state()
-    ui.print_header(primogem, pity_state["pity_counter"], pity_state["is_guaranteed"])
+    ui.print_header(rupiah, pity_state["pity_counter"], pity_state["is_guaranteed"])
 
-    if primogem < PRIMOGEM_PER_PULL:
-        print(f"\n  ✖  Primogem tidak cukup! (butuh {PRIMOGEM_PER_PULL} 💎)")
+    if rupiah < RUPIAH_PER_PULL:
+        print(f"\n  ✖  Uang tidak cukup! (butuh {RUPIAH_PER_PULL} 💵)")
         ui.pause()
         return
 
-    confirm = input(f"\n  Pull 1x seharga {PRIMOGEM_PER_PULL} 💎? (y/n): ").strip().lower()
+    confirm = input(f"\n  Pull 1x seharga Rp{RUPIAH_PER_PULL} 💵? (y/n): ").strip().lower()
     if confirm != "y":
         return
 
-    primogem    -= PRIMOGEM_PER_PULL
+    rupiah    -= RUPIAH_PER_PULL
     total_pulls += 1
 
     char   = gacha.pull_once()
@@ -100,7 +100,7 @@ def handle_pull_one():
         print(f"\n  (Sudah punya → Konstellasi C{cons})")
 
     pity_state = gacha.get_pity_state()
-    print(f"\n  💎 Sisa Primogem: {primogem}  |  Pity: {pity_state['pity_counter']}/90")
+    print(f"\n  💵 Sisa Uang: {rupiah}  |  Pity: {pity_state['pity_counter']}/90")
     ui.pause()
 
 
@@ -109,21 +109,21 @@ def handle_pull_one():
 # ══════════════════════════════════════════
 
 def handle_pull_ten():
-    global primogem, total_pulls
+    global rupiah, total_pulls
 
     pity_state = gacha.get_pity_state()
-    ui.print_header(primogem, pity_state["pity_counter"], pity_state["is_guaranteed"])
+    ui.print_header(rupiah, pity_state["pity_counter"], pity_state["is_guaranteed"])
 
-    if primogem < PRIMOGEM_PER_TEN:
-        print(f"\n  ✖  Primogem tidak cukup! (butuh {PRIMOGEM_PER_TEN} 💎)")
+    if rupiah < RUPIAH_PER_TEN:
+        print(f"\n  ✖  Uang tidak cukup! (butuh {RUPIAH_PER_TEN} 💵)")
         ui.pause()
         return
 
-    confirm = input(f"\n  Pull 10x seharga {PRIMOGEM_PER_TEN} 💎? (y/n): ").strip().lower()
+    confirm = input(f"\n  Pull 10x seharga Rp{RUPIAH_PER_TEN} 💵? (y/n): ").strip().lower()
     if confirm != "y":
         return
 
-    primogem    -= PRIMOGEM_PER_TEN
+    rupiah    -= RUPIAH_PER_TEN
     total_pulls += 10
 
     chars   = gacha.pull_ten()
@@ -140,7 +140,7 @@ def handle_pull_ten():
     ui.animate_multi_pull(results)
 
     pity_state = gacha.get_pity_state()
-    print(f"\n  💎 Sisa Primogem: {primogem}  |  Pity: {pity_state['pity_counter']}/90")
+    print(f"\n  💵 Sisa Uang: {rupiah}  |  Pity: {pity_state['pity_counter']}/90")
     ui.pause()
 
 
@@ -150,7 +150,7 @@ def handle_pull_ten():
 
 def handle_inventory():
     pity_state = gacha.get_pity_state()
-    ui.print_header(primogem, pity_state["pity_counter"], pity_state["is_guaranteed"])
+    ui.print_header(rupiah, pity_state["pity_counter"], pity_state["is_guaranteed"])
     print("\n  ─── INVENTORY ───\n")
     inventory.display_inventory()
     print()
@@ -164,11 +164,11 @@ def handle_inventory():
 def handle_search():
     while True:
         pity_state = gacha.get_pity_state()
-        ui.print_header(primogem, pity_state["pity_counter"], pity_state["is_guaranteed"])
+        ui.print_header(rupiah, pity_state["pity_counter"], pity_state["is_guaranteed"])
         print("\n  ─── SEARCH ITEM ───")
         ui.print_search_menu()
 
-        choice = input("  Pilih (0-3): ").strip()
+        choice = input("  Pilih (0-2): ").strip()
 
         if choice == "0":
             break
@@ -181,14 +181,6 @@ def handle_search():
             ui.pause()
 
         elif choice == "2":
-            print("  Elemen: Pyro / Hydro / Anemo / Electro / Dendro / Cryo / Geo")
-            elem    = input("  Elemen: ").strip()
-            results = inventory.search_by_element(elem)
-            print(f"\n  Karakter elemen {elem}:")
-            inventory.display_inventory(results)
-            ui.pause()
-
-        elif choice == "3":
             rarity  = input("  Rarity (SSR/SR/R): ").strip()
             results = inventory.search_by_rarity(rarity)
             print(f"\n  Karakter rarity {rarity.upper()}:")
@@ -207,11 +199,11 @@ def handle_search():
 def handle_sort():
     while True:
         pity_state = gacha.get_pity_state()
-        ui.print_header(primogem, pity_state["pity_counter"], pity_state["is_guaranteed"])
+        ui.print_header(rupiah, pity_state["pity_counter"], pity_state["is_guaranteed"])
         print("\n  ─── SORT INVENTORY ───")
         ui.print_sort_menu()
 
-        choice = input("  Pilih (0-4): ").strip()
+        choice = input("  Pilih (0-3): ").strip()
 
         if choice == "0":
             break
@@ -234,12 +226,6 @@ def handle_sort():
             inventory.display_inventory()
             ui.pause()
 
-        elif choice == "4":
-            inventory.sort_by_element()
-            print("\n  ✔  Sorted by Element (A-Z)")
-            inventory.display_inventory()
-            ui.pause()
-
         else:
             print("  Pilihan tidak valid.")
             ui.pause()
@@ -253,7 +239,7 @@ def handle_profile():
     pity_state = gacha.get_pity_state()
     ui.print_profile(
         player_name  = player_name,
-        primogem     = primogem,
+        rupiah     = rupiah,
         total_pulls  = total_pulls,
         pity_state   = pity_state,
         inventory    = inventory.get_inventory(),
@@ -265,6 +251,22 @@ def handle_profile():
         save_system.export_pull_history(pull_history, player_name)
 
     ui.pause()
+    
+    
+# ═══════════════════════════════════════
+#  CLAIM DAILY REWARD
+# ═══════════════════════════════════════
+
+def claim_daily_reward():
+    global rupiah
+
+    reward = 2000
+    rupiah += reward
+
+    print("\n  🎁 DAILY REWARD CLAIMED!")
+    print(f"  💵 + Rp{reward}")
+    
+    input("\n  Tekan Enter untuk kembali...")
 
 
 # ══════════════════════════════════════════
@@ -275,7 +277,7 @@ def handle_save():
     pity_state = gacha.get_pity_state()
     save_system.save_game(
         player_name  = player_name,
-        primogem     = primogem,
+        rupiah     = rupiah,
         inventory    = inventory.get_inventory(),
         pity_state   = pity_state,
         pull_history = pull_history,
@@ -292,7 +294,7 @@ def main():
 
     while True:
         pity_state = gacha.get_pity_state()
-        ui.print_header(primogem, pity_state["pity_counter"], pity_state["is_guaranteed"])
+        ui.print_header(rupiah, pity_state["pity_counter"], pity_state["is_guaranteed"])
         ui.print_menu()
 
         choice = input("  Pilih menu (1-8): ").strip()
@@ -303,9 +305,10 @@ def main():
         elif choice == "4": handle_search()
         elif choice == "5": handle_sort()
         elif choice == "6": handle_profile()
-        elif choice == "7": handle_save()
-        elif choice == "8":
-            print("\n  Sampai jumpa, Traveler! 🌟\n")
+        elif choice == "7": claim_daily_reward()
+        elif choice == "8": handle_save()
+        elif choice == "9":
+            print("\n  Sampai jumpa, dadah 🌟\n")
             sys.exit(0)
         else:
             print("  Pilihan tidak valid. Coba lagi.")

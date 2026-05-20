@@ -1,7 +1,6 @@
 # inventory.py — Inventory Management, Sort, Search
 
-from data import RARITY_RANK, ELEMENT_COLORS, RARITY_DISPLAY
-
+from data import RARITY_RANK, RARITY_DISPLAY
 # ══════════════════════════════════════════
 #  INVENTORY STATE
 #  Format list of dict:
@@ -53,10 +52,10 @@ def search_by_name(query):
     return results
 
 
-def search_by_element(element):
-    """Filter inventory berdasarkan elemen."""
-    element = element.capitalize()
-    return [item for item in inventory if item["element"] == element]
+# def search_by_element(element):
+#     """Filter inventory berdasarkan elemen."""
+#     element = element.capitalize()
+#     return [item for item in inventory if item["element"] == element]
 
 
 def search_by_rarity(rarity):
@@ -84,9 +83,9 @@ def sort_by_count(descending=True):
     """Sort berdasarkan jumlah duplikat (konstellasi terbanyak dulu)."""
     inventory.sort(key=lambda x: x["count"], reverse=descending)
 
-def sort_by_element():
-    """Sort berdasarkan elemen (alphabetical)."""
-    inventory.sort(key=lambda x: x["element"])
+# def sort_by_element():
+#     """Sort berdasarkan elemen (alphabetical)."""
+#     inventory.sort(key=lambda x: x["element"])
 
 
 # ══════════════════════════════════════════
@@ -94,16 +93,13 @@ def sort_by_element():
 # ══════════════════════════════════════════
 
 def format_character(item, index=None):
-    """Format satu baris karakter untuk ditampilkan di terminal."""
-    elem_icon = ELEMENT_COLORS.get(item["element"], "⬜")
-    rarity    = RARITY_DISPLAY.get(item["rarity"], item["rarity"])
-    cons      = f"C{item['count'] - 1}" if item["count"] > 1 else "C0"
-    prefix    = f"{index:>3}. " if index is not None else "  "
+    rarity = RARITY_DISPLAY.get(item["rarity"], item["rarity"])
+    cons   = f"C{item['count'] - 1}" if item["count"] > 1 else "C0"
+    prefix = f"{index:>3}. " if index is not None else "  "
 
     return (
-        f"{prefix}{elem_icon} {item['name']:<20} "
-        f"{rarity:<10} {item['weapon']:<10} "
-        f"{item['region']:<12} [{cons}]"
+        f"{prefix}{item['name']:<25} "
+        f"{rarity:<10} [{cons}]"
     )
 
 def display_inventory(chars=None):
@@ -117,8 +113,8 @@ def display_inventory(chars=None):
         print("  [ Inventory kosong ]")
         return
 
-    print(f"\n  {'#':<4} {'  Name':<22} {'Rarity':<10} {'Weapon':<10} {'Region':<12} [Const]")
-    print("  " + "─" * 70)
+    print(f"\n  {'#':<4} {'Name':<25} {'Rarity':<10} [Const]")
+    print("  " + "─" * 50)
     for i, item in enumerate(chars, 1):
         print(format_character(item, index=i))
     print(f"\n  Total: {len(chars)} karakter")

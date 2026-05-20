@@ -20,13 +20,13 @@ def init_save_dir():
 #  SAVE
 # ══════════════════════════════════════════
 
-def save_game(player_name, primogem, inventory, pity_state, pull_history):
+def save_game(player_name, rupiah, inventory, pity_state, pull_history):
     """
     Simpan semua progress ke file JSON.
 
     Params:
         player_name  : str
-        primogem     : int
+        Rupiah     : int
         inventory    : list of dict (dari inventory.py)
         pity_state   : dict (dari gacha.py)
         pull_history : list of dict
@@ -35,7 +35,7 @@ def save_game(player_name, primogem, inventory, pity_state, pull_history):
 
     data = {
         "player_name":  player_name,
-        "primogem":     primogem,
+        "rupiah":     rupiah,
         "inventory":    inventory,
         "pity_state":   pity_state,
         "pull_history": pull_history,

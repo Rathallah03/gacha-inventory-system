@@ -78,20 +78,34 @@ def resolve_character(rarity):
     global is_guaranteed
 
     if rarity == "SSR":
-        # 50/50 system
+
+        # Featured SSR (win 50/50)
         if is_guaranteed or random.random() < 0.5:
             is_guaranteed = False
-            return dict(FEATURED_SSR)         # featured (rate ON → win)
+
+            char = dict(FEATURED_SSR)
+            char["featured"] = True
+            return char
+
+        # Standard SSR (lose 50/50)
         else:
-            is_guaranteed = True              # rate OFF → next guaranteed
-            return random.choice(STANDARD_SSR_POOL).copy()
+            is_guaranteed = True
+
+            char = random.choice(STANDARD_SSR_POOL).copy()
+            char["featured"] = False
+            return char
 
     elif rarity == "SR":
-        return random.choice(SR_POOL).copy()
+
+        char = random.choice(SR_POOL).copy()
+        char["featured"] = False
+        return char
 
     else:
-        return random.choice(R_POOL).copy()
 
+        char = random.choice(R_POOL).copy()
+        char["featured"] = False
+        return char
 
 # ══════════════════════════════════════════
 #  SINGLE PULL

@@ -4,7 +4,7 @@ import time
 import os
 import sys
 
-PRIMOGEM_PER_PULL = 160
+RUPIAH_PER_PULL = 160
 
 # ══════════════════════════════════════════
 #  UTILITIES
@@ -27,18 +27,17 @@ def divider(char="═", width=52):
 def pause(msg="  Tekan Enter untuk melanjutkan..."):
     input(msg)
 
-
 # ══════════════════════════════════════════
 #  HEADER
 # ══════════════════════════════════════════
 
-def print_header(primogem, pity_counter, is_guaranteed):
+def print_header(rupiah, pity_counter, is_guaranteed):
     clear()
     rate_status = "✦ RATE ON" if is_guaranteed else "◆ Rate OFF"
     print("  ╔══════════════════════════════════════════════════════╗")
     print("  ║          ✨  GACHA INVENTORY SIMULATOR  ✨           ║")
     print("  ╠══════════════════════════════════════════════════════╣")
-    print(f"  ║  💎 Primogem : {primogem:<8}  🎯 Pity : {pity_counter:>2}/90   {rate_status:<12}║")
+    print(f"  ║  💵 Uang : {rupiah:<8}  🎯 Pity : {pity_counter:>2}/90   {rate_status:<12}  ║")
     print("  ╚══════════════════════════════════════════════════════╝")
 
 
@@ -51,14 +50,15 @@ def print_menu():
     print("  ┌─────────────────────────────┐")
     print("  │         MAIN MENU           │")
     print("  ├─────────────────────────────┤")
-    print("  │  1. Pull 1x   (160 💎)      │")
-    print("  │  2. Pull 10x  (1600 💎)     │")
+    print("  │  1. Pull 1x  ( Rp160 )      │")
+    print("  │  2. Pull 10x ( Rp1600 💵 )  │")
     print("  │  3. Inventory               │")
     print("  │  4. Search Item             │")
     print("  │  5. Sort Inventory          │")
     print("  │  6. Profile                 │")
-    print("  │  7. Save Data               │")
-    print("  │  8. Exit                    │")
+    print("  │  7. Claim Daily Reward      │")
+    print("  │  8. Save Data               │")
+    print("  │  9. Exit                    │")
     print("  └─────────────────────────────┘")
     print()
 
@@ -87,7 +87,6 @@ def spinner(duration=1.5, message="Melakukan pull"):
 def animate_single_pull(character):
     rarity = character["rarity"]
     name   = character["name"]
-    elem   = character["element"]
 
     spinner(duration=1.2 if rarity == "SSR" else 0.7)
 
@@ -110,20 +109,20 @@ def animate_single_pull(character):
         slow_print(f"  ✨✨  SSR OBTAINED!  ✨✨", delay=0.05)
         divider("★")
         print(f"\n  ★★★  {name}")
-        print(f"       {elem}  |  {character['weapon']}  |  {character['region']}")
+        print(f"       ✦ Featured Character ✦")
         divider("─")
 
     elif rarity == "SR":
         print()
         divider("─")
         print(f"  ★★   SR — {name}")
-        print(f"       {elem}  |  {character['weapon']}  |  {character['region']}")
+        print(f"       ★ Rare Character ★")
         divider("─")
 
     else:
         print()
         print(f"  ★    R  — {name}")
-        print(f"       {elem}  |  {character['weapon']}")
+        print(f"       ◆ Common Character ◆")
 
 
 # ══════════════════════════════════════════
@@ -181,7 +180,6 @@ def print_sort_menu():
     print("  1. Rarity (SSR → R)")
     print("  2. Nama (A-Z)")
     print("  3. Konstellasi (terbanyak)")
-    print("  4. Elemen (A-Z)")
     print("  0. Kembali")
     print()
 
@@ -194,8 +192,7 @@ def print_search_menu():
     print()
     print("  Cari berdasarkan:")
     print("  1. Nama karakter")
-    print("  2. Elemen")
-    print("  3. Rarity (SSR/SR/R)")
+    print("  2. Rarity (SSR/SR/R)")
     print("  0. Kembali")
     print()
 
@@ -204,7 +201,7 @@ def print_search_menu():
 #  PROFILE DISPLAY
 # ══════════════════════════════════════════
 
-def print_profile(player_name, primogem, total_pulls, pity_state, inventory):
+def print_profile(player_name, rupiah, total_pulls, pity_state, inventory):
     from data import RARITY_RANK
 
     clear()
@@ -217,9 +214,9 @@ def print_profile(player_name, primogem, total_pulls, pity_state, inventory):
     divider("═")
     print(f"  👤  {player_name}")
     divider("─")
-    print(f"  💎  Primogem     : {primogem}")
+    print(f"  💵  Uang     : {rupiah}")
     print(f"  🎯  Pity Counter : {pity_state['pity_counter']}/90")
-    print(f"  🔄  SR Pity      : {pity_state['sr_pity']}/10")
+    print(f"  🔄  SR Pity      : {pity_state['sr_pity']}/10")   
     print(f"  ⚖️   Status 50/50 : {rate_str}")
     divider("─")
     print(f"  📊  Total Pulls  : {total_pulls}")

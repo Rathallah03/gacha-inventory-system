@@ -3,7 +3,7 @@
 # ══════════════════════════════════════════
 
 FEATURED_SSR = {
-    "name": "SEA CHAN",
+    "name": "SEA Chan",
     "rarity": "SSR",
 }
 
@@ -43,7 +43,7 @@ RARITY_DISPLAY = {
 
 RARITY_RANK = {"SSR": 3, "SR": 2, "R": 1}  # Untuk sorting
 
-BASE_SSR_RATE  = 0.006   # 0.6%
+BASE_SSR_RATE  = 0.005   # 0.5%
 BASE_SR_RATE   = 0.051   # 5.1%
 SOFT_PITY_START = 74
 HARD_PITY       = 90
