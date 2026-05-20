@@ -1,44 +1,38 @@
-# data.py — Character Database
-
 # ══════════════════════════════════════════
-#  CHARACTER POOL
-#  Format: { "name", "rarity", "element", "weapon", "region" }
+#  SEA LABORATORY - CHARACTER POOLS
 # ══════════════════════════════════════════
 
 FEATURED_SSR = {
     "name": "SEA CHAN",
     "rarity": "SSR",
-    "element": "Aqua",
-    "weapon": "Data-Blade",
-    "region": "Deep Core",
 }
 
 STANDARD_SSR_POOL = [
-    {"name": "Prof. Caspian",  "rarity": "SSR", "element": "Plasma",  "weapon": "Module",     "region": "Engine Room"},
-    {"name": "Marina Frost",   "rarity": "SSR", "element": "Cryogen", "weapon": "Blaster",    "region": "Bio-Wing"},
-    {"name": "Atlas Reef",     "rarity": "SSR", "element": "Terra",   "weapon": "Breaker",    "region": "Surface Hub"},
-    {"name": "Coralie Stream", "rarity": "SSR", "element": "Aqua",    "weapon": "Data-Blade", "region": "Fluid Dynamics"},
-    {"name": "Zephyr Gale",    "rarity": "SSR", "element": "Aero",    "weapon": "Harpoon",    "region": "Data Archive"},
+    {"name": "Patricia Lyst",  "rarity": "SSR"},
+    {"name": "Marina Frost",   "rarity": "SSR"},
+    {"name": "Atlas Reef",     "rarity": "SSR"},
+    {"name": "Coralie Stream", "rarity": "SSR"},
+    {"name": "Zephyr Gale",    "rarity": "SSR"},
 ]
 
 SR_POOL = [
-    {"name": "Corvin Glaze",   "rarity": "SR", "element": "Cryogen", "weapon": "Blaster",    "region": "Deep Core"},
-    {"name": "Tessa Kelp",     "rarity": "SR", "element": "Bio",      "weapon": "Harpoon",    "region": "Data Archive"},
-    {"name": "Aldric Fathom",  "rarity": "SR", "element": "Terra",   "weapon": "Breaker",    "region": "Bio-Wing"},
-    {"name": "Fiora Gulf",     "rarity": "SR", "element": "Aero",    "weapon": "Data-Blade", "region": "Surface Hub"},
-    {"name": "Breckon Surge",  "rarity": "SR", "element": "Volt",    "weapon": "Harpoon",    "region": "Engine Room"},
+    {"name": "Corvina Glaze",   "rarity": "SR"},
+    {"name": "Tessa Kelp",     "rarity": "SR"},
+    {"name": "Aldricia Fathom",  "rarity": "SR"},
+    {"name": "Fiora Gulf",     "rarity": "SR"},
+    {"name": "Tiara Surge",  "rarity": "SR"},
 ]
 
 R_POOL = [
-    {"name": "Cedric Shoal",   "rarity": "R", "element": "Terra",   "weapon": "Breaker",    "region": "Bio-Wing"},
-    {"name": "Willa Crest",    "rarity": "R", "element": "Plasma",  "weapon": "Blaster",    "region": "Surface Hub"},
-    {"name": "Oswin Eddy",     "rarity": "R", "element": "Aqua",    "weapon": "Harpoon",    "region": "Fluid Dynamics"},
-    {"name": "Petra Rime",     "rarity": "R", "element": "Cryogen", "weapon": "Data-Blade", "region": "Deep Core"},
-    {"name": "Rinna Bloom",    "rarity": "R", "element": "Bio",      "weapon": "Blaster",    "region": "Data Archive"},
+    {"name": "Anastasia Shoal",   "rarity": "R"},
+    {"name": "Willa Crest",    "rarity": "R"},
+    {"name": "Naya Eddy",     "rarity": "R"},
+    {"name": "Petra Rime",     "rarity": "R"},
+    {"name": "Rinna Bloom",    "rarity": "R"},
 ]
 
 # ══════════════════════════════════════════
-#  RARITY CONFIG
+#  RARITY & ELEMENT CONFIG
 # ══════════════════════════════════════════
 
 RARITY_DISPLAY = {
@@ -47,21 +41,7 @@ RARITY_DISPLAY = {
     "R":   "◆ R ◆",
 }
 
-RARITY_RANK = {"SSR": 3, "SR": 2, "R": 1}  # untuk sorting
-
-ELEMENT_COLORS = {
-    "Plasma":  "🔴", # Panas/Api
-    "Aqua":    "🔵", # Air/Fluida
-    "Aero":    "🟢", # Angin/Gas
-    "Volt":    "🟣", # Listrik
-    "Bio":     "🌿", # Organik
-    "Cryogen": "⚪", # Dingin/Es
-    "Terra":   "🟡", # Mineral/Bumi
-}
-
-# ══════════════════════════════════════════
-#  GACHA RATES
-# ══════════════════════════════════════════
+RARITY_RANK = {"SSR": 3, "SR": 2, "R": 1}  # Untuk sorting
 
 BASE_SSR_RATE  = 0.006   # 0.6%
 BASE_SR_RATE   = 0.051   # 5.1%
