@@ -5,30 +5,31 @@
 FEATURED_SSR = {
     "name": "SEA Chan",
     "rarity": "SSR",
+    "image": "assets/SSR_Featured/sea_chan.png"
 }
 
 STANDARD_SSR_POOL = [
-    {"name": "Patricia Lyst",  "rarity": "SSR"},
-    {"name": "Marina Frost",   "rarity": "SSR"},
-    {"name": "Theresa",     "rarity": "SSR"},
-    {"name": "Coralie Stream", "rarity": "SSR"},
-    {"name": "Zephyr Gale",    "rarity": "SSR"},
+    {"name": "Patricia Lyst",  "rarity": "SSR", "image": "assets/SSR_Chara/patricia_lyst.png"},
+    {"name": "Marina Frost",   "rarity": "SSR", "image": "assets/SSR_Chara/marina_frost.png"},
+    {"name": "Theresa",     "rarity": "SSR", "image": "assets/SSR_Chara/theresa.png"}, 
+    {"name": "Coralie Stream", "rarity": "SSR", "image": "assets/SSR_Chara/coralie_stream.png"},
+    {"name": "Zephyr Gale",    "rarity": "SSR", "image": "assets/SSR_Chara/zephyr_gale.png"},
 ]
 
 SR_POOL = [
-    {"name": "Corvina Glaze",   "rarity": "SR"},
-    {"name": "Tessa Kelp",     "rarity": "SR"},
-    {"name": "Aldricia Fathom",  "rarity": "SR"},
-    {"name": "Fiora Gulf",     "rarity": "SR"},
-    {"name": "Tiara Surge",  "rarity": "SR"},
+    {"name": "Corvina Glaze",   "rarity": "SR", "image": "assets/SR_Chara/corvina_glaze.png"},
+    {"name": "Tessa Kelp",     "rarity": "SR", "image": "assets/SR_Chara/tessa_kelp.png"},
+    {"name": "Aldricia Fathom",  "rarity": "SR", "image": "assets/SR_Chara/aldricia_fathom.png"},
+    {"name": "Fiora Gulf",     "rarity": "SR", "image": "assets/SR_Chara/fiora_gulf.png"},
+    {"name": "Tiara Surge",  "rarity": "SR", "image": "assets/SR_Chara/tiara_surge.png"},
 ]
 
 R_POOL = [
-    {"name": "Anastasia Shoal",   "rarity": "R"},
-    {"name": "Willa Crest",    "rarity": "R"},
-    {"name": "Naya Eddy",     "rarity": "R"},
-    {"name": "Petra Rime",     "rarity": "R"},
-    {"name": "Rinna Bloom",    "rarity": "R"},
+    {"name": "Anastasia Shoal",   "rarity": "R", "image": "assets/R_Chara/anastasia_shoal.png"},
+    {"name": "Willa Crest",    "rarity": "R", "image": "assets/R_Chara/willa_crest.png"},
+    {"name": "Naya Eddy",     "rarity": "R", "image": "assets/R_Chara/naya_eddy.png"},
+    {"name": "Petra Rime",     "rarity": "R", "image": "assets/R_Chara/petra_rime.png"},
+    {"name": "Rinna Bloom",    "rarity": "R", "image": "assets/R_Chara/rinna_bloom.png"},
 ]
 
 # ══════════════════════════════════════════
