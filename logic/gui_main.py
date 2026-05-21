@@ -1,14 +1,25 @@
 from pathlib import Path
 
+from tkinter import messagebox
 import customtkinter as ctk
 from PIL import Image, ImageTk, ImageSequence
-
-from tkinter import messagebox
 
 import save_system
 import inventory
 import gacha
 
+# =========================
+# GLOBAL PLAYER DATA
+# =========================
+
+player_name = "Player"
+
+history_text = None
+
+rupiah = 6400
+daily_claimed = False
+
+pull_history = []
 
 # =========================
 # PATH
@@ -42,7 +53,24 @@ def show_start_screen():
     start_window.pack(expand=True, fill="both")
 
     # TITLE
+    
+    # =========================
+    # PLAYER NAME INPUT
+    # =========================
+
+    global name_entry
+    
+    name_entry = ctk.CTkEntry(
+        start_window,
+        placeholder_text="Enter Player Name",
+        width=250,
+        height=40,
+        font=("Arial", 16)
+    )
+
+    name_entry.pack(pady=20)
     title = ctk.CTkLabel(
+        
         start_window,
         text="✨ SEA CHAN GACHA ✨",
         font=("Arial", 32, "bold")
@@ -78,11 +106,23 @@ def show_start_screen():
     
 def start_new_game(start_window):
 
+    global player_name
     global rupiah
 
-    start_window.destroy()
+    entered_name = name_entry.get().strip()
 
-    rupiah = 6400
+    if entered_name == "":
+        messagebox.showwarning(
+            "Warning",
+            "Please enter player name!"
+        )
+        return
+
+    player_name = entered_name
+
+    rupiah = 10000000000
+
+    start_window.destroy()
 
     build_main_ui()
     
@@ -102,7 +142,7 @@ app.geometry("900x600")
 # PLAYER DATA
 # =========================
 
-rupiah = 6400
+rupiah = 10000000000
 
 def build_main_ui():
 
@@ -113,9 +153,11 @@ def build_main_ui():
     global button_frame
     main_frame = ctk.CTkFrame(app)
     main_frame.pack(expand=True, fill="both")
+    
     # =========================
     # TITLE
     # =========================
+    
 
     title = ctk.CTkLabel(
         main_frame,
@@ -125,9 +167,19 @@ def build_main_ui():
 
     title.pack(pady=20)
 
+    rate_status = (
+        "◆ RATE ON"
+        if gacha.get_pity_state()["is_guaranteed"]
+        else "◆ RATE OFF"
+    )
+    
     player_info = ctk.CTkLabel(
         main_frame,
-        text=f"💵 Rupiah : {rupiah}    🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90",
+        text=(
+            f"👤 {player_name}      "
+            f"💵 Rupiah : {rupiah}      "
+            f"🎯 Pity : {gacha.pity_counter}/90"
+        ),
         font=("Arial", 16)
     )
 
@@ -137,9 +189,47 @@ def build_main_ui():
     # BUTTON FRAME
     # =========================
 
+
     button_frame = ctk.CTkFrame(main_frame)
 
     button_frame.pack(pady=20)
+    
+    # =========================
+    # PULL HISTORY PANEL
+    # =========================
+
+    global history_text
+
+    history_frame = ctk.CTkFrame(
+        main_frame,
+        width=500,
+        height=300
+    )
+
+    history_frame.pack(pady=30)
+
+    history_title = ctk.CTkLabel(
+        history_frame,
+        text="📜 RECENT PULL HISTORY",
+        font=("Arial", 20, "bold")
+    )
+
+    history_title.pack(pady=10)
+
+    history_text = ctk.CTkTextbox(
+        history_frame,
+        width=500,
+        height=220
+    )
+
+    history_text.pack(padx=10, pady=10)
+
+    history_text.insert(
+        "0.0",
+        "No pull history yet..."
+    )
+
+    history_text.configure(state="disabled")
 
     # =========================
     # BUTTONS
@@ -185,36 +275,23 @@ def build_main_ui():
         column=3,
         padx=10
     )
-
-    load_button = ctk.CTkButton(
-        button_frame,
-        text="Load Data",
-        command=start_from_load
-    )
-
-    load_button.grid(
-        row=0,
-        column=4,
-        padx=10
-    )
+    
 
     # =========================
     # LOAD IMAGE
     # =========================
-
-    image = ctk.CTkImage(
-        light_image=Image.open(IMAGE_PATH),
-        dark_image=Image.open(IMAGE_PATH),
-        size=(300, 300)
+    
+    daily_button = ctk.CTkButton(
+        button_frame,
+        text="Claim Daily Reward",
+        command=claim_daily_reward
     )
 
-    image_label = ctk.CTkLabel(
-        app,
-        image=image,
-        text=""
+    daily_button.grid(
+        row=0,
+        column=4,
+        padx=10
     )
-
-    image_label.pack(pady=10)
 
 
 # =========================
@@ -284,7 +361,7 @@ def start_from_load():
 def save_data():
 
     save_system.save_game(
-        "Player",
+        player_name,
         rupiah,
         inventory.inventory,
         gacha.get_pity_state(),
@@ -295,8 +372,10 @@ def save_data():
         text="✅ Data Successfully Saved!",
         text_color="lightgreen"
     )
-
+ 
 def load_data():
+    
+    global player_name
 
     global rupiah
 
@@ -311,7 +390,9 @@ def load_data():
         )
 
         return
-
+    
+    player_name = data["player_name"]
+    
     # load inventory
     inventory.inventory = data["inventory"]
 
@@ -324,8 +405,19 @@ def load_data():
     )
 
     # update UI info
+    rate_status = (
+        "◆ RATE ON"
+        if gacha.get_pity_state()["is_guaranteed"]
+        else "◆ RATE OFF"
+    )
+
     player_info.configure(
-        text=f"💵 Rupiah : {rupiah}    🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90"
+        text=(
+            f"👤 {player_name}      "
+            f"💵 Rupiah : {rupiah}      "
+            f"🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90      "
+            f"{rate_status}"
+        )
     )
 
     title.configure(
@@ -461,6 +553,9 @@ def show_inventory(filtered_list=None):
         column = index % 5
 
         char_name = char["name"]
+        
+        constellation = f"C{char['count'] - 1}"
+            
         char_rarity = char["rarity"]
 
         char_image_path = BASE_DIR / char["image"]
@@ -521,11 +616,70 @@ def show_inventory(filtered_list=None):
         # name
         name_label = ctk.CTkLabel(
             card,
-            text=char_name,
+            text=f"{char_name}\n✨ {constellation}",
             wraplength=120
         )
 
         name_label.pack(pady=5)
+        
+def claim_daily_reward():
+
+    global rupiah
+    global daily_claimed
+
+    if daily_claimed:
+
+        messagebox.showinfo(
+            "Daily Reward",
+            "Daily reward already claimed!"
+        )
+        return
+
+    rupiah += 1600
+
+    daily_claimed = True
+
+    rate_status = (
+        "◆ RATE ON"
+        if gacha.get_pity_state()["is_guaranteed"]
+        else "◆ RATE OFF"
+    )
+
+    player_info.configure(
+        text=(
+            f"👤 {player_name}      "
+            f"💵 Rupiah : {rupiah}      "
+            f"🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90      "
+            f"{rate_status}"
+        )
+    )
+
+    messagebox.showinfo(
+        "Daily Reward",
+        "+1600 Rupiah received!"
+    )
+    
+def update_pull_history(text):
+
+    global history_text
+    global pull_history
+
+    pull_history.insert(0, text)
+
+    # maksimal 10 history
+    pull_history = pull_history[:10]
+
+    if history_text is not None:
+
+        history_text.configure(state="normal")
+
+        history_text.delete("0.0", "end")
+
+        for item in pull_history:
+            history_text.insert("end", item + "\n")
+
+        history_text.configure(state="disabled")
+
 # Gacha 1x
 def pull_one():
 
@@ -546,7 +700,46 @@ def pull_one():
     # ambil character dari sistem gacha
     character = gacha.pull_once()
     
-    inventory.inventory.append(character)
+    status = inventory.add_character(character)
+    
+    if status == "duplicate":
+
+        if character["rarity"] == "R":
+            rupiah += 500
+
+        elif character["rarity"] == "SR":
+            rupiah += 750
+
+        elif character["rarity"] == "SSR":
+            rupiah += 1600
+            
+    char_name = character["name"]
+
+    if status == "duplicate":
+        char_name += " (Duplicate)"
+
+    history_entry = f"[{character['rarity']}] {char_name}"
+
+    update_pull_history(history_entry)  
+    
+    history_entry = f"[{character['rarity']}] {char_name}"
+
+    update_pull_history(history_entry)
+    
+    rate_status = (
+        "◆ RATE ON"
+        if gacha.get_pity_state()["is_guaranteed"]
+        else "◆ RATE OFF"
+    )
+
+    player_info.configure(
+        text=(
+            f"👤 {player_name}      "
+            f"💵 Rupiah : {rupiah}      "
+            f"🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90      "
+            f"{rate_status}"
+        )
+    )
     
     if character["rarity"] == "SSR":
 
@@ -578,8 +771,19 @@ def pull_one():
     )
 
     # update info player
+    rate_status = (
+        "◆ RATE ON"
+        if gacha.get_pity_state()["is_guaranteed"]
+        else "◆ RATE OFF"
+    )
+
     player_info.configure(
-        text=f"💵 Rupiah : {rupiah}    🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90"
+        text=(
+            f"👤 {player_name}      "
+            f"💵 Rupiah : {rupiah}      "
+            f"🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90      "
+            f"{rate_status}"
+        )
     )
 
     # load image baru
@@ -617,7 +821,7 @@ def pull_ten():
     # pull 10
     results = gacha.pull_ten()
     
-    inventory.inventory.extend(results)
+    pull_results = inventory.add_characters_bulk(results)
     
     has_ssr = any(
         char["rarity"] == "SSR"
@@ -634,60 +838,43 @@ def pull_ten():
         play_gif(R_SR_GIF)
 
     # update pity info
+    rate_status = (
+        "◆ RATE ON"
+        if gacha.get_pity_state()["is_guaranteed"]
+        else "◆ RATE OFF"
+    )
+
     player_info.configure(
-        text=f"💵 Rupiah : {rupiah}    🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90"
+        text=(
+            f"👤 {player_name}      "
+            f"💵 Rupiah : {rupiah}      "
+            f"🎯 Pity : {gacha.get_pity_state()['pity_counter']}/90      "
+            f"{rate_status}"
+        )
     )
 
     # siapkan text hasil
     result_text = ""
 
-    for index, char in enumerate(results, start=1):
+    for index, (char, status) in enumerate(pull_results, start=1):
 
         rarity = char["rarity"]
         name = char["name"]
-
+        
+        if status == "duplicate":
+            name += " (Duplicate)"
+            
         result_text += f"{index}. [{rarity}] {name}\n"
+        
+        history_entry = f"[{rarity}] {name}"
+
+        update_pull_history(history_entry)
 
     #Popup
-    show_pull_result(results)
+    show_pull_result(pull_results)
 
-    # tampilkan character terakhir di main image
-    last_char = results[-1]
-
-    char_name = last_char["name"]
-    char_rarity = last_char["rarity"]
-    char_image = BASE_DIR / last_char["image"]
-
-    # rarity color
-    if char_rarity == "SSR":
-        rarity_color = "#FFD700"
-
-    elif char_rarity == "SR":
-        rarity_color = "#C77DFF"
-
-    else:
-        rarity_color = "#7FDBFF"
-
-    # update title
-    title.configure(
-        text=f"✨ {char_rarity} : {char_name} ✨",
-        text_color=rarity_color
-    )
-
-    # update image
-    new_image = ctk.CTkImage(
-        light_image=Image.open(char_image),
-        dark_image=Image.open(char_image),
-        size=(300, 300)
-    )
-
-    image_label.configure(
-        image=new_image
-    )
-
-    image_label.image = new_image
     
-def show_pull_result(results):
+def show_pull_result(pull_results):
 
     # =========================
     # WINDOW RESULT
@@ -722,12 +909,16 @@ def show_pull_result(results):
     # CHARACTER GRID
     # =========================
 
-    for index, char in enumerate(results):
+    for index, (char, status) in enumerate(pull_results):
 
         row = index // 5
         column = index % 5
 
         char_name = char["name"]
+        
+        if status == "duplicate":
+            char_name += " (Duplicate)"
+            
         char_rarity = char["rarity"]
 
         char_image_path = BASE_DIR / char["image"]

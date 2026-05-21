@@ -1,0 +1,78 @@
+{
+    "player_name": "Bujang",
+    "rupiah": 4640,
+    "inventory": [
+        {
+            "name": "Anastasia Shoal",
+            "rarity": "R",
+            "image": "assets/R_Chara/anastasia_shoal.png",
+            "featured": false
+        },
+        {
+            "name": "Willa Crest",
+            "rarity": "R",
+            "image": "assets/R_Chara/willa_crest.png",
+            "featured": false
+        },
+        {
+            "name": "Rinna Bloom",
+            "rarity": "R",
+            "image": "assets/R_Chara/rinna_bloom.png",
+            "featured": false
+        },
+        {
+            "name": "Anastasia Shoal",
+            "rarity": "R",
+            "image": "assets/R_Chara/anastasia_shoal.png",
+            "featured": false
+        },
+        {
+            "name": "Willa Crest",
+            "rarity": "R",
+            "image": "assets/R_Chara/willa_crest.png",
+            "featured": false
+        },
+        {
+            "name": "Petra Rime",
+            "rarity": "R",
+            "image": "assets/R_Chara/petra_rime.png",
+            "featured": false
+        },
+        {
+            "name": "Petra Rime",
+            "rarity": "R",
+            "image": "assets/R_Chara/petra_rime.png",
+            "featured": false
+        },
+        {
+            "name": "Willa Crest",
+            "rarity": "R",
+            "image": "assets/R_Chara/willa_crest.png",
+            "featured": false
+        },
+        {
+            "name": "Petra Rime",
+            "rarity": "R",
+            "image": "assets/R_Chara/petra_rime.png",
+            "featured": false
+        },
+        {
+            "name": "Tessa Kelp",
+            "rarity": "SR",
+            "image": "assets/SR_Chara/tessa_kelp.png",
+            "featured": false
+        },
+        {
+            "name": "Petra Rime",
+            "rarity": "R",
+            "image": "assets/R_Chara/petra_rime.png",
+            "featured": false
+        }
+    ],
+    "pity_state": {
+        "pity_counter": 11,
+        "sr_pity": 1,
+        "is_guaranteed": false
+    },
+    "pull_history": []
+}
