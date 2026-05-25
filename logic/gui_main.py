@@ -8,6 +8,7 @@ from PIL import Image, ImageSequence
 import save_system
 import inventory
 import gacha
+import pygame
 
 # =========================
 # GLOBAL PLAYER DATA
@@ -43,6 +44,8 @@ ctk.set_appearance_mode("dark")
 ctk.set_default_color_theme("blue")
 
 app = ctk.CTk()
+pygame.mixer.init()
+
 
 # ==================================
 # START SCREEN
@@ -74,7 +77,7 @@ def show_start_screen():
     title = ctk.CTkLabel(
         
         start_window,
-        text="✨ SEA CHAN GACHA ✨",
+        text="✨ SEA CHAN GACHA SIMULATOR✨",
         font=("Arial", 32, "bold")
     )
     title.pack(pady=40)
@@ -335,69 +338,64 @@ def build_main_ui():
 # =========================
 
 def play_gif(gif_path):
-
+    
+    screen_width = app.winfo_screenwidth()
+    screen_height = app.winfo_screenheight()
     gif_window = ctk.CTkToplevel(app)
-
     gif_window.attributes("-fullscreen", True)
+    
+
+    
+    gif_window.geometry(
+        f"{screen_width}x{screen_height}+0+0"
+    )
+    
     gif_window.overrideredirect(True)
     gif_window.title("Gacha Animation")
+
+    # Pastikan window gacha berada di paling depan layar
+    gif_window.lift()
+    gif_window.focus_force()
 
     gif_label = ctk.CTkLabel(
         gif_window,
         fg_color="black",
         text=""
     )
-
-    gif_label.place(
-        x=0,    
-        y=0,
-        relwidth=1,
-        relheight=1
-    )
+    # Menggunakan pack fill both untuk memastikan label memenuhi seluruh window
+    gif_label.pack(fill="both", expand=True)
 
     gif = Image.open(gif_path)
-
     frames = []
 
-    for frame in ImageSequence.Iterator(gif):
 
-        frame = ImageOps.fit(
-            frame,
-            (
-                app.winfo_screenwidth(),
-                app.winfo_screenheight()
-            ),
+
+    for frame in ImageSequence.Iterator(gif):
+        # Mengubah ImageOps.fit menjadi frame.resize agar dipaksa fullscreen
+        frame_resized = frame.resize(
+            (screen_width, screen_height),
             Image.Resampling.LANCZOS
         )
-
         frames.append(
-            ImageTk.PhotoImage(frame)
+            ImageTk.PhotoImage(frame_resized)
         )
 
     def update(index):
-
         frame = frames[index]
-
         gif_label.configure(image=frame)
-
         index += 1
 
         if index < len(frames):
-
             gif_window.after(
                 50,
                 update,
                 index
             )
-
         else:
-
             gif_window.destroy()
 
     update(0)
-
     gif_window.grab_set()
-
     app.wait_window(gif_window)
     
 def start_from_load():
@@ -806,6 +804,14 @@ def pull_one():
     
     if character["rarity"] == "SSR":
 
+        pygame.mixer.music.load(
+            r"D:\ratha\Documents\Visual Studio Code\Python\tubes_sg_sea\gacha-inventory-system\sound\ssr.mp3"
+        )
+
+        pygame.mixer.music.set_volume(0.4)
+
+        pygame.mixer.music.play()
+
         play_gif(SSR_GIF)
 
     else:
@@ -900,6 +906,12 @@ def pull_ten():
     # pilih animation
     if has_ssr:
 
+        pygame.mixer.music.load(
+            r"D:\ratha\Documents\Visual Studio Code\Python\tubes_sg_sea\gacha-inventory-system\sound\ssr.mp3"
+        )
+
+        pygame.mixer.music.set_volume(0.4)
+
         play_gif(SSR_GIF)
 
     else:
@@ -940,6 +952,13 @@ def pull_ten():
         update_pull_history(history_entry)
 
     #Popup
+    
+    if has_ssr:
+        app.after(
+            700,
+            pygame.mixer.music.play
+        )
+    
     show_pull_result(pull_results)
 
     
