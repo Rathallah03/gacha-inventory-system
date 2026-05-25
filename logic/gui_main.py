@@ -478,6 +478,12 @@ def load_data():
 def show_inventory(filtered_list=None):
 
     inventory_window = ctk.CTkToplevel(app)
+    
+    inventory_window.lift()
+
+    inventory_window.focus_force()
+
+    inventory_window.grab_set()
 
     inventory_window.title("Inventory")
     inventory_window.geometry("1100x700")
@@ -944,6 +950,12 @@ def show_pull_result(pull_results):
     # =========================
 
     result_window = ctk.CTkToplevel(app)
+    
+    result_window.lift()
+
+    result_window.focus_force()
+
+    result_window.grab_set()
 
     result_window.title("Pull 10x Result")
     result_window.geometry("1000x600")
