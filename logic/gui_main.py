@@ -2,7 +2,8 @@ from pathlib import Path
 
 from tkinter import messagebox
 import customtkinter as ctk
-from PIL import Image, ImageTk, ImageSequence
+from PIL import Image, ImageTk, ImageSequence, ImageOps
+from PIL import Image, ImageSequence
 
 import save_system
 import inventory
@@ -69,6 +70,7 @@ def show_start_screen():
     )
 
     name_entry.pack(pady=20)
+    
     title = ctk.CTkLabel(
         
         start_window,
@@ -159,19 +161,20 @@ def build_main_ui():
     # =========================
     
 
-    title = ctk.CTkLabel(
-        main_frame,
-        text="🌟 FEATURED SSR : SEA CHAN 🌟",
-        font=("Arial", 24, "bold")
-    )
-
-    title.pack(pady=20)
-
     rate_status = (
         "◆ RATE ON"
         if gacha.get_pity_state()["is_guaranteed"]
         else "◆ RATE OFF"
     )
+    
+    title = ctk.CTkLabel(
+        main_frame,
+        text="💙 FEATURED SSR : SEA CHAN 💙",
+        font=("Arial", 26, "bold"),
+        text_color="#7FDBFF"
+    )
+
+    title.pack(pady=15)
     
     player_info = ctk.CTkLabel(
         main_frame,
@@ -230,6 +233,39 @@ def build_main_ui():
     )
 
     history_text.configure(state="disabled")
+    
+    # =========================
+    # SEA CHAN ICON
+    # =========================
+
+    sea_icon = ctk.CTkImage(
+        light_image=Image.open(
+            r"D:\ratha\Documents\Visual Studio Code\Python\tubes_sg_sea\gacha-inventory-system\assets\seachan.png"
+        ),
+        dark_image=Image.open(
+            r"D:\ratha\Documents\Visual Studio Code\Python\tubes_sg_sea\gacha-inventory-system\assets\seachan.png"
+        ),
+        size=(220, 220)
+    )
+
+    sea_icon_label = ctk.CTkLabel(
+        main_frame,
+        image=sea_icon,
+        text=""
+    )
+
+    sea_icon_label.pack(
+        pady=20
+    )
+    
+    sea_text = ctk.CTkLabel(
+        main_frame,
+        text="SEA Laboratory",
+        font=("Arial", 18, "bold"),
+        text_color="gray"
+    )
+
+    sea_text.pack()
 
     # =========================
     # BUTTONS
@@ -303,14 +339,21 @@ def play_gif(gif_path):
     gif_window = ctk.CTkToplevel(app)
 
     gif_window.attributes("-fullscreen", True)
+    gif_window.overrideredirect(True)
     gif_window.title("Gacha Animation")
 
     gif_label = ctk.CTkLabel(
         gif_window,
+        fg_color="black",
         text=""
     )
 
-    gif_label.pack(expand=True)
+    gif_label.place(
+        x=0,    
+        y=0,
+        relwidth=1,
+        relheight=1
+    )
 
     gif = Image.open(gif_path)
 
@@ -318,7 +361,14 @@ def play_gif(gif_path):
 
     for frame in ImageSequence.Iterator(gif):
 
-        frame = frame.resize((1920, 1080))
+        frame = ImageOps.fit(
+            frame,
+            (
+                app.winfo_screenwidth(),
+                app.winfo_screenheight()
+            ),
+            Image.Resampling.LANCZOS
+        )
 
         frames.append(
             ImageTk.PhotoImage(frame)
@@ -549,8 +599,8 @@ def show_inventory(filtered_list=None):
 
     for index, char in enumerate(filtered_list):
 
-        row = index // 5
-        column = index % 5
+        row = index // 8
+        column = index % 8
 
         char_name = char["name"]
         
@@ -574,7 +624,7 @@ def show_inventory(filtered_list=None):
         char_image = ctk.CTkImage(
             light_image=Image.open(char_image_path),
             dark_image=Image.open(char_image_path),
-            size=(120, 120)
+            size=(140, 190)
         )
 
         # card
@@ -588,8 +638,8 @@ def show_inventory(filtered_list=None):
         card.grid(
             row=row,
             column=column,
-            padx=10,
-            pady=10
+            padx=20,
+            pady=20
         )
 
         # image
@@ -601,7 +651,18 @@ def show_inventory(filtered_list=None):
 
         image_label.image = char_image
 
-        image_label.pack(pady=5)
+        image_label.pack(pady=(15,10))
+        
+        name_label = ctk.CTkLabel(
+            card,
+            text=char["name"],
+            font=("Arial", 16, "bold"),
+            wraplength=150
+        )
+
+        name_label.pack(
+            pady=(5,0)
+        )
 
         # rarity
         rarity_label = ctk.CTkLabel(
@@ -616,7 +677,8 @@ def show_inventory(filtered_list=None):
         # name
         name_label = ctk.CTkLabel(
             card,
-            text=f"{char_name}\n✨ {constellation}",
+            text=f"✦ C{char['count'] - 1}",
+            font=("Arial", 14, "bold"),
             wraplength=120
         )
 
@@ -720,11 +782,6 @@ def pull_one():
 
     history_entry = f"[{character['rarity']}] {char_name}"
 
-    update_pull_history(history_entry)  
-    
-    history_entry = f"[{character['rarity']}] {char_name}"
-
-    update_pull_history(history_entry)
     
     rate_status = (
         "◆ RATE ON"
@@ -748,6 +805,8 @@ def pull_one():
     else:
 
         play_gif(R_SR_GIF)
+        
+    update_pull_history(history_entry)  
 
     # ambil data
     char_name = character["name"]
@@ -799,6 +858,10 @@ def pull_one():
     )
 
     image_label.image = new_image
+    
+    show_pull_result([
+        (character, status)
+    ])
 
 # Gacha 10x
 def pull_ten():
@@ -904,6 +967,12 @@ def show_pull_result(pull_results):
     grid_frame = ctk.CTkFrame(result_window)
 
     grid_frame.pack(pady=20, padx=20, fill="both", expand=True)
+    
+    for i in range(8):
+        grid_frame.grid_columnconfigure(
+            i,
+            weight=1
+        )
 
     # =========================
     # CHARACTER GRID
@@ -937,15 +1006,20 @@ def show_pull_result(pull_results):
         char_image = ctk.CTkImage(
             light_image=Image.open(char_image_path),
             dark_image=Image.open(char_image_path),
-            size=(120, 120)
+            size=(140, 190)
         )
 
         # card frame
         card = ctk.CTkFrame(
             grid_frame,
-            border_width=2,
+            width=180,
+            height=300,
+            corner_radius=15,
+            border_width=3,
             border_color=rarity_color
         )
+
+        card.pack_propagate(False)
 
         card.grid(
             row=row,
@@ -963,7 +1037,7 @@ def show_pull_result(pull_results):
 
         image_label.image = char_image
 
-        image_label.pack(pady=5)
+        image_label.pack(pady=(15,10)) 
 
         # rarity label
         rarity_label = ctk.CTkLabel(
