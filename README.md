@@ -120,6 +120,26 @@ The character artwork used in the simulator is organized by rarity.
 
 ---
 
+## 🏅 Learning & Certifications
+
+### SEA Laboratory Study Group — Python Fundamental
+
+<p align="center">
+  <img
+    src="assets/certificates/sea_lab_python_fundamental.jpg"
+    alt="Certificate of Completion — SEA Laboratory Study Group, Python Fundamental"
+    width="700"
+  />
+</p>
+
+- **Program:** SEA Laboratory Study Group
+- **Division:** Python Fundamental
+- **Period:** March – May 2026
+- **Institution:** Telkom University — SEA Laboratory
+- **Recipient:** Raihan Athallah
+
+---
+
 ## 🛠️ Technologies Used
 
 - Python 3
@@ -169,6 +189,8 @@ gacha-inventory-system/
 │   │   └── zephyr_gale.png
 │   ├── SSR_Featured/
 │   │   └── sea_chan.png
+│   ├── certificates/
+│   │   └── sea_lab_python_fundamental.jpg
 │   └── seachan.png
 │
 ├── logic/
